@@ -48,4 +48,3 @@ To remove all resources, run:
 When you run that last command to check the topic (`microk8s kubectl get kafkatopic -n kafka-project`), the output will show you if the **Topic Operator** (the Librarian) was successful.
 
 **If the operator encountered no issues and successfully created the topic inside the Kafka brokers, what do you think the value in the `READY` column will be for your `testing-topic`?**
-
