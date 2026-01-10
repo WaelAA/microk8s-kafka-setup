@@ -1,0 +1,87 @@
+wael@Wael-ThinkPad:~/Downloads/aa$ operator-sdk olm install
+INFO[0000] Fetching CRDs for version "0.28.0"           
+INFO[0000] Fetching resources for resolved version "v0.28.0" 
+INFO[0032] Checking for existing OLM CRDs               
+INFO[0032] Checking for existing OLM resources          
+INFO[0032] Installing OLM CRDs...                       
+INFO[0032]   Creating CustomResourceDefinition "catalogsources.operators.coreos.com" 
+INFO[0033]   CustomResourceDefinition "catalogsources.operators.coreos.com" created 
+INFO[0033]   Creating CustomResourceDefinition "clusterserviceversions.operators.coreos.com" 
+INFO[0034]   CustomResourceDefinition "clusterserviceversions.operators.coreos.com" created 
+INFO[0034]   Creating CustomResourceDefinition "installplans.operators.coreos.com" 
+INFO[0035]   CustomResourceDefinition "installplans.operators.coreos.com" created 
+INFO[0035]   Creating CustomResourceDefinition "olmconfigs.operators.coreos.com" 
+INFO[0036]   CustomResourceDefinition "olmconfigs.operators.coreos.com" created 
+INFO[0036]   Creating CustomResourceDefinition "operatorconditions.operators.coreos.com" 
+INFO[0037]   CustomResourceDefinition "operatorconditions.operators.coreos.com" created 
+INFO[0037]   Creating CustomResourceDefinition "operatorgroups.operators.coreos.com" 
+INFO[0038]   CustomResourceDefinition "operatorgroups.operators.coreos.com" created 
+INFO[0038]   Creating CustomResourceDefinition "operators.operators.coreos.com" 
+INFO[0039]   CustomResourceDefinition "operators.operators.coreos.com" created 
+INFO[0039]   Creating CustomResourceDefinition "subscriptions.operators.coreos.com" 
+INFO[0040]   CustomResourceDefinition "subscriptions.operators.coreos.com" created 
+INFO[0041] Creating OLM resources...                    
+INFO[0041]   Creating Namespace "olm"                   
+INFO[0042]   Namespace "olm" created                    
+INFO[0042]   Creating Namespace "operators"             
+INFO[0043]   Namespace "operators" created              
+INFO[0043]   Creating ServiceAccount "olm/olm-operator-serviceaccount" 
+INFO[0045]   ServiceAccount "olm/olm-operator-serviceaccount" created 
+INFO[0045]   Creating ClusterRole "system:controller:operator-lifecycle-manager" 
+INFO[0046]   ClusterRole "system:controller:operator-lifecycle-manager" created 
+INFO[0046]   Creating ClusterRoleBinding "olm-operator-binding-olm" 
+INFO[0047]   ClusterRoleBinding "olm-operator-binding-olm" created 
+INFO[0047]   Creating OLMConfig "cluster"               
+INFO[0048]   OLMConfig "cluster" created                
+INFO[0048]   Creating Deployment "olm/olm-operator"     
+INFO[0049]   Deployment "olm/olm-operator" created      
+INFO[0049]   Creating Deployment "olm/catalog-operator" 
+INFO[0050]   Deployment "olm/catalog-operator" created  
+INFO[0050]   Creating ClusterRole "aggregate-olm-edit"  
+INFO[0051]   ClusterRole "aggregate-olm-edit" created   
+INFO[0051]   Creating ClusterRole "aggregate-olm-view"  
+INFO[0052]   ClusterRole "aggregate-olm-view" created   
+INFO[0052]   Creating OperatorGroup "operators/global-operators" 
+INFO[0053]   OperatorGroup "operators/global-operators" created 
+INFO[0053]   Creating OperatorGroup "olm/olm-operators" 
+INFO[0054]   OperatorGroup "olm/olm-operators" created  
+INFO[0054]   Creating ClusterServiceVersion "olm/packageserver" 
+INFO[0055]   ClusterServiceVersion "olm/packageserver" created 
+INFO[0055]   Creating CatalogSource "olm/operatorhubio-catalog" 
+INFO[0056]   CatalogSource "olm/operatorhubio-catalog" created 
+INFO[0056] Waiting for deployment/olm-operator rollout to complete 
+INFO[0057]   Waiting for Deployment "olm/olm-operator" to rollout: 0 of 1 updated replicas are available 
+INFO[0097]   Deployment "olm/olm-operator" successfully rolled out 
+INFO[0097] Waiting for deployment/catalog-operator rollout to complete 
+INFO[0098]   Deployment "olm/catalog-operator" successfully rolled out 
+INFO[0098] Waiting for deployment/packageserver rollout to complete 
+INFO[0099]   Waiting for Deployment "olm/packageserver" to rollout: 0 of 2 updated replicas are available 
+INFO[0102]   Deployment "olm/packageserver" successfully rolled out 
+INFO[0102] Successfully installed OLM version "0.28.0"  
+
+NAME                                            NAMESPACE    KIND                        STATUS
+catalogsources.operators.coreos.com                          CustomResourceDefinition    Installed
+clusterserviceversions.operators.coreos.com                  CustomResourceDefinition    Installed
+installplans.operators.coreos.com                            CustomResourceDefinition    Installed
+olmconfigs.operators.coreos.com                              CustomResourceDefinition    Installed
+operatorconditions.operators.coreos.com                      CustomResourceDefinition    Installed
+operatorgroups.operators.coreos.com                          CustomResourceDefinition    Installed
+operators.operators.coreos.com                               CustomResourceDefinition    Installed
+subscriptions.operators.coreos.com                           CustomResourceDefinition    Installed
+olm                                                          Namespace                   Installed
+operators                                                    Namespace                   Installed
+olm-operator-serviceaccount                     olm          ServiceAccount              Installed
+system:controller:operator-lifecycle-manager                 ClusterRole                 Installed
+olm-operator-binding-olm                                     ClusterRoleBinding          Installed
+cluster                                                      OLMConfig                   Installed
+olm-operator                                    olm          Deployment                  Installed
+catalog-operator                                olm          Deployment                  Installed
+aggregate-olm-edit                                           ClusterRole                 Installed
+aggregate-olm-view                                           ClusterRole                 Installed
+global-operators                                operators    OperatorGroup               Installed
+olm-operators                                   olm          OperatorGroup               Installed
+packageserver                                   olm          ClusterServiceVersion       Installed
+operatorhubio-catalog                           olm          CatalogSource               Installed
+
+wael@Wael-ThinkPad:~/Downloads/aa$ operator-sdk olm install
+

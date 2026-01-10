@@ -1,0 +1,20 @@
+Install the Operator SDK CLI:
+https://sdk.operatorframework.io/docs/installation/
+ 1075  export ARCH=$(case $(uname -m) in x86_64) echo -n amd64 ;; aarch64) echo -n arm64 ;; *) echo -n $(uname -m) ;; esac)
+ 1076  export OS=$(uname | awk '{print tolower($0)}')
+ 1080  export OPERATOR_SDK_DL_URL=https://github.com/operator-framework/operator-sdk/releases/download/v1.42.0
+ 1081  echo $OPERATOR_SDK_DL_URL
+ 1086  cd Downloads/
+ 1087  wget ${OPERATOR_SDK_DL_URL}/operator-sdk_${OS}_${ARCH}
+ 1088  gpg --keyserver keyserver.ubuntu.com --recv-keys 052996E2A20B5C7E
+ 1089  wget ${OPERATOR_SDK_DL_URL}/checksums.txt
+ 1090  wget ${OPERATOR_SDK_DL_URL}/checksums.txt.asc
+ 1091  gpg -u "Operator SDK (release) <cncf-operator-sdk@cncf.io>" --verify checksums.txt.asc
+ 1092  grep operator-sdk_${OS}_${ARCH} checksums.txt | sha256sum -c -
+ 1093  chmod +x operator-sdk_${OS}_${ARCH} && sudo mv operator-sdk_${OS}_${ARCH} /usr/local/bin/operator-sdk
+
+Refresh your Kubeconfig
+If your local IP changed, your ~/.kube/config might be outdated. Update it by exporting the current config from your provider:
+For MicroK8s: microk8s config > ~/.kube/config
+
+operator-sdk olm install

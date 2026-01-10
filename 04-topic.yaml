@@ -1,0 +1,13 @@
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: testing-topic
+  namespace: kafka-project
+  labels:
+    strimzi.io/cluster: my-cluster # This links the topic to your specific Kafka cluster
+spec:
+  partitions: 3   # Think of these as "lanes" for your data
+  replicas: 3     # How many copies of the data to keep for safety
+  config:
+    retention.ms: 7200000 # Keep messages for 2 hours
+    segment.bytes: 1073741824
