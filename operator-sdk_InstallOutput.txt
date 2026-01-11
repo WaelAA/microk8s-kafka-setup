@@ -1,4 +1,4 @@
-wael@Wael-ThinkPad:~/Downloads/aa$ operator-sdk olm install
+user@lab:~/Downloads/aa$ operator-sdk olm install
 INFO[0000] Fetching CRDs for version "0.28.0"           
 INFO[0000] Fetching resources for resolved version "v0.28.0" 
 INFO[0032] Checking for existing OLM CRDs               
@@ -82,6 +82,3 @@ global-operators                                operators    OperatorGroup      
 olm-operators                                   olm          OperatorGroup               Installed
 packageserver                                   olm          ClusterServiceVersion       Installed
 operatorhubio-catalog                           olm          CatalogSource               Installed
-
-wael@Wael-ThinkPad:~/Downloads/aa$ operator-sdk olm install
-
